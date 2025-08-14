@@ -2,9 +2,13 @@ import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { EmployeesModule } from './employees/employees.module';
+import { MongooseModule } from '@nestjs/mongoose';
 
 @Module({
-  imports: [EmployeesModule],
+  imports: [
+    MongooseModule.forRoot("mongodb://localhost:27017/nest-app"),
+    EmployeesModule
+  ],
   controllers: [AppController],
   providers: [AppService],
 })
